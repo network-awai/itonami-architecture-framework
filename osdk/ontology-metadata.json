@@ -1,0 +1,2263 @@
+{
+  "actionTypes": {
+    "admit-execution": {
+      "apiName": "admit-execution",
+      "description": "Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly.",
+      "displayName": "Admit Execution",
+      "operations": [
+        {
+          "objectTypeApiName": "ExecutionRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "admitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Admitted",
+          "required": false,
+          "typeClasses": []
+        },
+        "artifactRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExecutedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "inputHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InputHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "policyRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "receiptHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReceiptHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.admit-execution",
+      "status": "ACTIVE"
+    },
+    "compute-individual-signature": {
+      "apiName": "compute-individual-signature",
+      "description": "Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis.",
+      "displayName": "Compute Individual Signature",
+      "operations": [
+        {
+          "objectTypeApiName": "Individual",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "closureDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ClosureDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didBindingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidBindingId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "immutableBasisHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ImmutableBasisHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "incidenceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IncidenceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "individualSignature": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IndividualSignature",
+          "required": true,
+          "typeClasses": []
+        },
+        "partitionRefinementCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PartitionRefinementCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "scopeBoundary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScopeBoundary",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.compute-individual-signature",
+      "status": "ACTIVE"
+    },
+    "deactivate-authorization": {
+      "apiName": "deactivate-authorization",
+      "description": "Set the active flag to false, revoking the principal-capability-resource grant.",
+      "displayName": "Deactivate Authorization",
+      "operations": [
+        {
+          "objectTypeApiName": "AuthorizationIncidence",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "active": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "authzIncidenceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthzIncidenceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "capability": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Capability",
+          "required": true,
+          "typeClasses": []
+        },
+        "constraintScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConstraintScope",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "grantedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GrantedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "principalDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PrincipalDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "resourceRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResourceRef",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deactivate-authorization",
+      "status": "ACTIVE"
+    },
+    "revoke-did-binding": {
+      "apiName": "revoke-did-binding",
+      "description": "Set the binding status to revoked, invalidating the DID-to-individual association.",
+      "displayName": "Revoke DID Binding",
+      "operations": [
+        {
+          "objectTypeApiName": "DidBinding",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "authOccurrenceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthOccurrenceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "authzIncidenceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthzIncidenceId",
+          "required": false,
+          "typeClasses": []
+        },
+        "bindingStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BindingStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "bindingTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BindingTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "didBindingId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidBindingId",
+          "required": true,
+          "typeClasses": []
+        },
+        "didValue": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DidValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Verified",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.revoke-did-binding",
+      "status": "ACTIVE"
+    },
+    "verify-auth-occurrence": {
+      "apiName": "verify-auth-occurrence",
+      "description": "Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag.",
+      "displayName": "Verify Authentication Occurrence",
+      "operations": [
+        {
+          "objectTypeApiName": "AuthenticationOccurrence",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "authOccurrenceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthOccurrenceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "challengeNonce": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChallengeNonce",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "occurredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OccurredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "principalDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PrincipalDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "proofSignature": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProofSignature",
+          "required": true,
+          "typeClasses": []
+        },
+        "succeeded": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Succeeded",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-auth-occurrence",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for network-awai/itonami-architecture-framework under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AuthenticationOccurrence": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "authOccurrences",
+          "cardinality": "MANY",
+          "displayName": "authOccurrences",
+          "linkTypeRid": "ri.AuthenticationOccurrence.auth-occurrence-for-did-binding.DidBinding",
+          "objectTypeApiName": "DidBinding",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AuthenticationOccurrence",
+        "datasources": [],
+        "description": "A challenge-proof occurrence that authenticates a principal against a DID binding; authentication is an event, not a persistent credential.",
+        "displayName": "Authentication Occurrence",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "authOccurrenceId",
+        "properties": {
+          "authOccurrenceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuthOccurrenceId",
+            "rid": "ri.AuthenticationOccurrence.authOccurrenceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "challengeNonce": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChallengeNonce",
+            "rid": "ri.AuthenticationOccurrence.challengeNonce",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AuthenticationOccurrence.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AuthenticationOccurrence.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AuthenticationOccurrence.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AuthenticationOccurrence.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "occurredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OccurredAt",
+            "rid": "ri.AuthenticationOccurrence.occurredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "principalDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PrincipalDid",
+            "rid": "ri.AuthenticationOccurrence.principalDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proofSignature": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProofSignature",
+            "rid": "ri.AuthenticationOccurrence.proofSignature",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "succeeded": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Succeeded",
+            "rid": "ri.AuthenticationOccurrence.succeeded",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AuthenticationOccurrence.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AuthenticationOccurrence.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AuthenticationOccurrence",
+        "status": "ACTIVE",
+        "titleProperty": "authOccurrenceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "AuthorizationIncidence": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "authzIncidences",
+          "cardinality": "MANY",
+          "displayName": "authzIncidences",
+          "linkTypeRid": "ri.AuthorizationIncidence.authz-incidence-for-principal.DidBinding",
+          "objectTypeApiName": "DidBinding",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "authzIncidence",
+          "cardinality": "ONE",
+          "displayName": "authzIncidence",
+          "foreignKeyPropertyApiName": "executionId",
+          "linkTypeRid": "ri.ExecutionRecord.execution-binds-authz-incidence.AuthorizationIncidence",
+          "objectTypeApiName": "ExecutionRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AuthorizationIncidence",
+        "datasources": [],
+        "description": "A constrained principal-capability-resource incidence that grants a principal a specific capability over a resource within a defined scope.",
+        "displayName": "Authorization Incidence",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "authzIncidenceId",
+        "properties": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.AuthorizationIncidence.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "authzIncidenceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuthzIncidenceId",
+            "rid": "ri.AuthorizationIncidence.authzIncidenceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capability": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Capability",
+            "rid": "ri.AuthorizationIncidence.capability",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "constraintScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConstraintScope",
+            "rid": "ri.AuthorizationIncidence.constraintScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AuthorizationIncidence.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AuthorizationIncidence.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionId",
+            "rid": "ri.AuthorizationIncidence.executionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AuthorizationIncidence.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AuthorizationIncidence.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "grantedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GrantedAt",
+            "rid": "ri.AuthorizationIncidence.grantedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "principalDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PrincipalDid",
+            "rid": "ri.AuthorizationIncidence.principalDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resourceRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResourceRef",
+            "rid": "ri.AuthorizationIncidence.resourceRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AuthorizationIncidence.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AuthorizationIncidence.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AuthorizationIncidence",
+        "status": "ACTIVE",
+        "titleProperty": "authzIncidenceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DidBinding": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "didBindings",
+          "cardinality": "MANY",
+          "displayName": "didBindings",
+          "linkTypeRid": "ri.DidBinding.did-binding-for-individual.Individual",
+          "objectTypeApiName": "Individual",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "didBinding",
+          "cardinality": "ONE",
+          "displayName": "didBinding",
+          "foreignKeyPropertyApiName": "authOccurrenceId",
+          "linkTypeRid": "ri.AuthenticationOccurrence.auth-occurrence-for-did-binding.DidBinding",
+          "objectTypeApiName": "AuthenticationOccurrence",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "didBindingRef4",
+          "cardinality": "ONE",
+          "displayName": "didBindingRef4",
+          "foreignKeyPropertyApiName": "authzIncidenceId",
+          "linkTypeRid": "ri.AuthorizationIncidence.authz-incidence-for-principal.DidBinding",
+          "objectTypeApiName": "AuthorizationIncidence",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DidBinding",
+        "datasources": [],
+        "description": "An identifier binding that associates a Decentralized Identifier (DID) with an individual; the DID locates the binding, not the individual itself.",
+        "displayName": "DID Binding",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "didBindingId",
+        "properties": {
+          "authOccurrenceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuthOccurrenceId",
+            "rid": "ri.DidBinding.authOccurrenceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "authzIncidenceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AuthzIncidenceId",
+            "rid": "ri.DidBinding.authzIncidenceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bindingStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BindingStatus",
+            "rid": "ri.DidBinding.bindingStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "bindingTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "BindingTimestamp",
+            "rid": "ri.DidBinding.bindingTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DidBinding.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didBindingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DidBindingId",
+            "rid": "ri.DidBinding.didBindingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didValue": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DidValue",
+            "rid": "ri.DidBinding.didValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DidBinding.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DidBinding.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DidBinding.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DidBinding.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DidBinding.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Verified",
+            "rid": "ri.DidBinding.verified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DidBinding",
+        "status": "ACTIVE",
+        "titleProperty": "didBindingId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ExecutionRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "executions",
+          "cardinality": "MANY",
+          "displayName": "executions",
+          "linkTypeRid": "ri.ExecutionRecord.execution-binds-authz-incidence.AuthorizationIncidence",
+          "objectTypeApiName": "AuthorizationIncidence",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ExecutionRecord",
+        "datasources": [],
+        "description": "An execution that binds authentication, authorization, artifact, policy, input, and receipts into a single auditable occurrence; fail-closed admission rules apply.",
+        "displayName": "Execution Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "executionId",
+        "properties": {
+          "admitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Admitted",
+            "rid": "ri.ExecutionRecord.admitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactRef",
+            "rid": "ri.ExecutionRecord.artifactRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ExecutionRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ExecutionRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExecutedAt",
+            "rid": "ri.ExecutionRecord.executedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionId",
+            "rid": "ri.ExecutionRecord.executionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ExecutionRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ExecutionRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inputHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InputHash",
+            "rid": "ri.ExecutionRecord.inputHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyRef",
+            "rid": "ri.ExecutionRecord.policyRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receiptHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReceiptHash",
+            "rid": "ri.ExecutionRecord.receiptHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ExecutionRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ExecutionRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ExecutionRecord",
+        "status": "ACTIVE",
+        "titleProperty": "executionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Incidence": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "incidences",
+          "cardinality": "MANY",
+          "displayName": "incidences",
+          "linkTypeRid": "ri.Incidence.incidence-belongs-to-individual.Individual",
+          "objectTypeApiName": "Individual",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Incidence",
+        "datasources": [],
+        "description": "A single structural relation between two nodes within the canonical incidence graph, carrying boundary, role, sign, and multiplicity metadata.",
+        "displayName": "Incidence",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "incidenceId",
+        "properties": {
+          "boundaryScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BoundaryScope",
+            "rid": "ri.Incidence.boundaryScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Incidence.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Incidence.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Incidence.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Incidence.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "incidenceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IncidenceId",
+            "rid": "ri.Incidence.incidenceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "multiplicity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Multiplicity",
+            "rid": "ri.Incidence.multiplicity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "role": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Role",
+            "rid": "ri.Incidence.role",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sign": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sign",
+            "rid": "ri.Incidence.sign",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceNodeId",
+            "rid": "ri.Incidence.sourceNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetNodeId",
+            "rid": "ri.Incidence.targetNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Incidence.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Incidence.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Incidence",
+        "status": "ACTIVE",
+        "titleProperty": "incidenceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "Individual": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "individual",
+          "cardinality": "ONE",
+          "displayName": "individual",
+          "foreignKeyPropertyApiName": "incidenceId",
+          "linkTypeRid": "ri.Incidence.incidence-belongs-to-individual.Individual",
+          "objectTypeApiName": "Incidence",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "individualRef2",
+          "cardinality": "ONE",
+          "displayName": "individualRef2",
+          "foreignKeyPropertyApiName": "didBindingId",
+          "linkTypeRid": "ri.DidBinding.did-binding-for-individual.Individual",
+          "objectTypeApiName": "DidBinding",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "Individual",
+        "datasources": [],
+        "description": "A bisimulation quotient of the incidence closure, scope, and immutable basis; the canonical identity unit independent of raw incidence IDs.",
+        "displayName": "Individual",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "individualSignature",
+        "properties": {
+          "closureDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ClosureDepth",
+            "rid": "ri.Individual.closureDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.Individual.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "didBindingId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DidBindingId",
+            "rid": "ri.Individual.didBindingId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.Individual.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.Individual.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.Individual.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "immutableBasisHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ImmutableBasisHash",
+            "rid": "ri.Individual.immutableBasisHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "incidenceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IncidenceId",
+            "rid": "ri.Individual.incidenceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "individualSignature": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IndividualSignature",
+            "rid": "ri.Individual.individualSignature",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "partitionRefinementCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PartitionRefinementCount",
+            "rid": "ri.Individual.partitionRefinementCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scopeBoundary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScopeBoundary",
+            "rid": "ri.Individual.scopeBoundary",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.Individual.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.Individual.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.Individual",
+        "status": "ACTIVE",
+        "titleProperty": "individualSignature"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "networkAwaiItonamiArchitectureFramework",
+    "description": "An incidence-first, data-centric architecture ontology that models individuals as bisimulation quotients of incidence closures, with explicit DID-binding, authentication, authorization, and execution",
+    "displayName": "Itonami Architecture Framework Ontology",
+    "rid": "ri.ontology.main.ontology.network-awai-itonami-architecture-framework-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

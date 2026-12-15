@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/itonami-architecture-framework
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.itonamiarchitectureframework.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/itonami-architecture-framework")
+  (:iri-base "https://itonami.cloud/ns/itonami-architecture-framework#")
+
+  (class :itonami-architecture-framework/Incidence
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
+    (:primary-key :itonami-architecture-framework/incidenceId)
+    (:required [:itonami-architecture-framework/incidenceId :itonami-architecture-framework/sourceNodeId :itonami-architecture-framework/targetNodeId :itonami-architecture-framework/role :itonami-architecture-framework/sign :itonami-architecture-framework/multiplicity :itonami-architecture-framework/boundaryScope])
+    (:invariant "Every incidence must have valid source and target nodes within the declared boundary scope; structural validation of boundaries, roles, sign")
+    (:meaning "Structural foundation"))
+
+  (class :itonami-architecture-framework/Individual
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
+    (:primary-key :itonami-architecture-framework/individualSignature)
+    (:required [:itonami-architecture-framework/individualSignature :itonami-architecture-framework/closureDepth :itonami-architecture-framework/partitionRefinementCount :itonami-architecture-framework/immutableBasisHash :itonami-architecture-framework/scopeBoundary :itonami-architecture-framework/incidenceId :itonami-architecture-framework/didBindingId])
+    (:invariant "An individual is defined as the bisimulation quotient of the incidence closure, scope, and immutable basis; partition refinement must termin")
+    (:meaning "Identity construction"))
+
+  (class :itonami-architecture-framework/DidBinding
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
+    (:primary-key :itonami-architecture-framework/didBindingId)
+    (:required [:itonami-architecture-framework/didBindingId :itonami-architecture-framework/didValue :itonami-architecture-framework/bindingStatus :itonami-architecture-framework/bindingTimestamp :itonami-architecture-framework/verified :itonami-architecture-framework/authOccurrenceId :itonami-architecture-framework/authzIncidenceId])
+    (:invariant "A DID is an identifier binding to an individual, not the individual itself; no property of an Individual may be derived solely from a DID va")
+    (:meaning "Identity discipline"))
+
+  (class :itonami-architecture-framework/AuthenticationOccurrence
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
+    (:primary-key :itonami-architecture-framework/authOccurrenceId)
+    (:required [:itonami-architecture-framework/authOccurrenceId :itonami-architecture-framework/challengeNonce :itonami-architecture-framework/proofSignature :itonami-architecture-framework/principalDid :itonami-architecture-framework/occurredAt :itonami-architecture-framework/succeeded])
+    (:invariant "Authentication is a challenge-proof occurrence, not a persistent credential; each authentication must present a fresh nonce and proof signat")
+    (:meaning "Authentication discipline"))
+
+  (class :itonami-architecture-framework/AuthorizationIncidence
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
+    (:primary-key :itonami-architecture-framework/authzIncidenceId)
+    (:required [:itonami-architecture-framework/authzIncidenceId :itonami-architecture-framework/principalDid :itonami-architecture-framework/capability :itonami-architecture-framework/resourceRef :itonami-architecture-framework/constraintScope :itonami-architecture-framework/grantedAt :itonami-architecture-framework/active :itonami-architecture-framework/executionId])
+    (:invariant "Effectful execution requires explicit admission through fail-closed rules; an execution is admitted only when all bound facts (authenticatio")
+    (:meaning "Execution safety"))
+
+  (class :itonami-architecture-framework/ExecutionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
+    (:primary-key :itonami-architecture-framework/executionId)
+    (:required [:itonami-architecture-framework/executionId :itonami-architecture-framework/artifactRef :itonami-architecture-framework/policyRef :itonami-architecture-framework/inputHash :itonami-architecture-framework/receiptHash :itonami-architecture-framework/admitted :itonami-architecture-framework/executedAt])
+    (:invariant "All views (AV, IV, TV, CV, OV, ExV, DIV, PV, StdV) are projections from one canonical basis; no view may introduce facts absent from the bas")
+    (:meaning "View governance"))
+
+  (relation :itonami-architecture-framework/incidenceBelongsToIndividual
+    (:from :itonami-architecture-framework/Incidence)
+    (:to :itonami-architecture-framework/Individual)
+    (:foreign-key :itonami-architecture-framework/incidenceId))
+
+  (relation :itonami-architecture-framework/didBindingForIndividual
+    (:from :itonami-architecture-framework/DidBinding)
+    (:to :itonami-architecture-framework/Individual)
+    (:foreign-key :itonami-architecture-framework/didBindingId))
+
+  (relation :itonami-architecture-framework/authOccurrenceForDidBinding
+    (:from :itonami-architecture-framework/AuthenticationOccurrence)
+    (:to :itonami-architecture-framework/DidBinding)
+    (:foreign-key :itonami-architecture-framework/authOccurrenceId))
+
+  (relation :itonami-architecture-framework/authzIncidenceForPrincipal
+    (:from :itonami-architecture-framework/AuthorizationIncidence)
+    (:to :itonami-architecture-framework/DidBinding)
+    (:foreign-key :itonami-architecture-framework/authzIncidenceId))
+
+  (relation :itonami-architecture-framework/executionBindsAuthzIncidence
+    (:from :itonami-architecture-framework/ExecutionRecord)
+    (:to :itonami-architecture-framework/AuthorizationIncidence)
+    (:foreign-key :itonami-architecture-framework/executionId))
+
+  (action :itonami-architecture-framework/compute-individual-signature
+    (:target :itonami-architecture-framework/Individual)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis."))
+
+  (action :itonami-architecture-framework/revoke-did-binding
+    (:target :itonami-architecture-framework/DidBinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set the binding status to revoked, invalidating the DID-to-individual association."))
+
+  (action :itonami-architecture-framework/verify-auth-occurrence
+    (:target :itonami-architecture-framework/AuthenticationOccurrence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag."))
+
+  (action :itonami-architecture-framework/deactivate-authorization
+    (:target :itonami-architecture-framework/AuthorizationIncidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set the active flag to false, revoking the principal-capability-resource grant."))
+
+  (action :itonami-architecture-framework/admit-execution
+    (:target :itonami-architecture-framework/ExecutionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly."))
+
+)
