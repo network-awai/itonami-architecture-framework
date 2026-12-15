@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-itonami-architecture-framework-v1",
+  "ontologyApiName": "networkAwaiItonamiArchitectureFramework",
+  "ontologySha256": "0ca5c863b8a797b682e59c8c8b9cf56c92e92a7342915013b57ae498598bc2cd",
+  "ontologyMetadataSha256": "694c757044b5957a69af8722522daa85c06dd32e6886ff470fbdbf55b355c547",
+  "sdkTreeSha256": "445cb7805d6d635070736c68610aec8f4e55abad70060d01bea184036e1f6ace",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7e300ac69357d54c352c530c99c98fd3ea4b4579f96e5cac18548993efc41461"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3e14f77fd7a589ccbc3f198e6c74e365b23d99f81221409df1da95abd6504768"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e5f0555e0cb3997900aeea98a071a4c0e521e7933c9ab657bdc2c68bd09ed2b4"
+    },
+    {
+      "path": "sdk/ontology/actions/admitExecution.ts",
+      "sha256": "50696676225fa1aab87220295ba2c42ebeec84b153c5ac6c332cf423c3229fe8"
+    },
+    {
+      "path": "sdk/ontology/actions/computeIndividualSignature.ts",
+      "sha256": "c853f5dbd0a09ae9a94d8de4fafe45b4a1a84b0b9598155920e0015ff169403f"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateAuthorization.ts",
+      "sha256": "9942e1bbff3aa2513727ee0d9ab21495da05b7c5074072b3f1736473da03fa0b"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeDidBinding.ts",
+      "sha256": "1af15a3aca040082debc8caafe3d30ed88dbdc54facf7d8aeb86a1e5c88dbb4f"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAuthOccurrence.ts",
+      "sha256": "387c695854263bfedb9ba0b5104916b51a0372c52dde7a733d7578305d2e825b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "51d05ea3f70cef2de37a0dee6d8a657d86b861b6646d4cc0d77b1d5208a7b22c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d764df4a07f20b7e1300b7e4e28fb60522872a2d58d3305d088713198ada1df5"
+    },
+    {
+      "path": "sdk/ontology/objects/AuthenticationOccurrence.ts",
+      "sha256": "8e1014730303e3e629b7ccd7823ef4c090e1be9a176948a2491d13d0f5e39dda"
+    },
+    {
+      "path": "sdk/ontology/objects/AuthorizationIncidence.ts",
+      "sha256": "132aacbcd52d73ca1a42fa385da0f0da34331d572094e096a4c69f8c2924de40"
+    },
+    {
+      "path": "sdk/ontology/objects/DidBinding.ts",
+      "sha256": "84c1b4dd85538a9a32ecf4400d5dd2a9bca03123009c8b251af2ca8bc9ca2031"
+    },
+    {
+      "path": "sdk/ontology/objects/ExecutionRecord.ts",
+      "sha256": "e2bd2cb9279f9e63e5e7cd872309748cac70a4c1fb9869d9d1bcd5edc76c1f99"
+    },
+    {
+      "path": "sdk/ontology/objects/Incidence.ts",
+      "sha256": "bd4e04eed21232d5ade2cd59bc2970e95e7da1ea7c447fd8cc51b712a2493347"
+    },
+    {
+      "path": "sdk/ontology/objects/Individual.ts",
+      "sha256": "2a3ea804e9e738703fd7f69e8a1410ac8acbde557433c51d180da6a7d91546c9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
