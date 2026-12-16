@@ -1,0 +1,18 @@
+; Markdown Documentation OaC Manifest for network-awai/itonami-architecture-framework
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.itonamiarchitectureframework.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/itonami-architecture-framework")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 1)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2721)
+    (:md/sha256 "d29b47a7a9e1f66e708d38e816bf5cbc6163cbe5c5a961c4930c476ba01ece6f"))
+
+)

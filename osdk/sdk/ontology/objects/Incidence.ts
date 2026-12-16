@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ExecutionRecord } from './ExecutionRecord.js';
 import type { Individual } from './Individual.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,31 +18,34 @@ import type {
 
 export namespace Incidence {
   export type PropertyKeys =
-    | 'boundaryScope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incidenceId'
     | 'multiplicity'
-    | 'role'
-    | 'sign'
-    | 'sourceNodeId'
-    | 'targetNodeId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'roleLabel'
+    | 'signValue'
+    | 'sourceNode'
+    | 'targetNode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly incidences: Individual.ObjectSet;
+    readonly bindingExecution: $SingleLinkAccessor<ExecutionRecord>;
+    readonly partitionedIndividuals: Individual.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundaryScope'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly boundaryScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +61,12 @@ export namespace Incidence {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +79,45 @@ export namespace Incidence {
     /**
      *   property status: active
      *
-     *   display name: 'IncidenceId'
-     */
-    readonly incidenceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'Multiplicity'
      */
-    readonly multiplicity: $PropType['string'] | undefined;
+    readonly multiplicity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Role'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly role: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sign'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sign: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceNodeId'
+     *   display name: 'RoleLabel'
      */
-    readonly sourceNodeId: $PropType['string'] | undefined;
+    readonly roleLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetNodeId'
+     *   display name: 'SignValue'
      */
-    readonly targetNodeId: $PropType['string'] | undefined;
+    readonly signValue: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceNode'
+     */
+    readonly sourceNode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetNode'
+     */
+    readonly targetNode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +151,16 @@ export interface Incidence extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Incidence';
-  primaryKeyApiName: 'incidenceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Incidence.ObjectSet;
     props: Incidence.Props;
     linksType: Incidence.Links;
     strictProps: Incidence.StrictProps;
-    requiredProps: 'incidenceId';
+    requiredProps: 'entityId';
     apiName: 'Incidence';
-    description: 'A single structural relation between two nodes within the canonical incidence graph, carrying boundary, role, sign, and multiplicity metadata.';
+    description: 'A fundamental edge in the incidence graph connecting two nodes with role, sign, and multiplicity constraints.';
     displayName: 'Incidence';
     icon: {
       type: 'blueprint';
@@ -153,24 +169,25 @@ export interface Incidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      incidences: $ObjectMetadata.Link<Individual, true>;
+      bindingExecution: $ObjectMetadata.Link<ExecutionRecord, false>;
+      partitionedIndividuals: $ObjectMetadata.Link<Individual, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'incidenceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BoundaryScope'
+       *   display name: 'CanonicalTargetId'
        */
-      boundaryScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +203,12 @@ export interface Incidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +221,45 @@ export interface Incidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncidenceId'
-       */
-      incidenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'Multiplicity'
        */
-      multiplicity: $PropertyDef<'string', 'nullable', 'single'>;
+      multiplicity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Role'
+       *   display name: 'OntologyVerificationState'
        */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sign'
+       *   display name: 'RepositoryAnchorId'
        */
-      sign: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceNodeId'
+       *   display name: 'RoleLabel'
        */
-      sourceNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      roleLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetNodeId'
+       *   display name: 'SignValue'
        */
-      targetNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      signValue: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceNode'
+       */
+      sourceNode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetNode'
+       */
+      targetNode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +275,7 @@ export interface Incidence extends $ObjectTypeDefinition {
     };
     rid: 'ri.Incidence';
     status: 'ACTIVE';
-    titleProperty: 'incidenceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +285,7 @@ export const Incidence = {
   type: 'object',
   apiName: 'Incidence',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'incidenceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Incidence',

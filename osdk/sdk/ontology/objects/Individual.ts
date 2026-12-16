@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Incidence } from './Incidence.js';
 import type { DidBinding } from './DidBinding.js';
+import type { AuthorizationIncidence } from './AuthorizationIncidence.js';
+import type { Incidence } from './Incidence.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +21,35 @@ import type {
 
 export namespace Individual {
   export type PropertyKeys =
-    | 'closureDepth'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didBindingId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'immutableBasisHash'
-    | 'incidenceId'
-    | 'individualSignature'
-    | 'partitionRefinementCount'
-    | 'scopeBoundary'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scopeLabel'
+    | 'signatureDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly individual: $SingleLinkAccessor<Incidence>;
-    readonly individualRef2: $SingleLinkAccessor<DidBinding>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly didBindings: DidBinding.ObjectSet;
+    readonly grantingIncidence: $SingleLinkAccessor<AuthorizationIncidence>;
+    readonly partitioningIncidence: $SingleLinkAccessor<Incidence>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosureDepth'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closureDepth: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +59,15 @@ export namespace Individual {
     /**
      *   property status: active
      *
-     *   display name: 'DidBindingId'
-     */
-    readonly didBindingId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +89,27 @@ export namespace Individual {
     /**
      *   property status: active
      *
-     *   display name: 'IncidenceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly incidenceId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IndividualSignature'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly individualSignature: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartitionRefinementCount'
+     *   display name: 'ScopeLabel'
      */
-    readonly partitionRefinementCount: $PropType['integer'] | undefined;
+    readonly scopeLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeBoundary'
+     *   display name: 'SignatureDigest'
      */
-    readonly scopeBoundary: $PropType['string'] | undefined;
+    readonly signatureDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,16 +143,16 @@ export interface Individual extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'Individual';
-  primaryKeyApiName: 'individualSignature';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: Individual.ObjectSet;
     props: Individual.Props;
     linksType: Individual.Links;
     strictProps: Individual.StrictProps;
-    requiredProps: 'individualSignature';
+    requiredProps: 'entityId';
     apiName: 'Individual';
-    description: 'A bisimulation quotient of the incidence closure, scope, and immutable basis; the canonical identity unit independent of raw incidence IDs.';
+    description: 'A bisimulation quotient of the incidence closure, scope, and immutable basis; the canonical identity construct in EAF.';
     displayName: 'Individual';
     icon: {
       type: 'blueprint';
@@ -155,25 +161,28 @@ export interface Individual extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      individual: $ObjectMetadata.Link<Incidence, false>;
-      individualRef2: $ObjectMetadata.Link<DidBinding, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      didBindings: $ObjectMetadata.Link<DidBinding, true>;
+      grantingIncidence: $ObjectMetadata.Link<AuthorizationIncidence, false>;
+      partitioningIncidence: $ObjectMetadata.Link<Incidence, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'individualSignature';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClosureDepth'
+       *   display name: 'CanonicalTargetId'
        */
-      closureDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +192,15 @@ export interface Individual extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidBindingId'
-       */
-      didBindingId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +222,27 @@ export interface Individual extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncidenceId'
+       *   display name: 'OntologyVerificationState'
        */
-      incidenceId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IndividualSignature'
+       *   display name: 'RepositoryAnchorId'
        */
-      individualSignature: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartitionRefinementCount'
+       *   display name: 'ScopeLabel'
        */
-      partitionRefinementCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      scopeLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeBoundary'
+       *   display name: 'SignatureDigest'
        */
-      scopeBoundary: $PropertyDef<'string', 'nullable', 'single'>;
+      signatureDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +258,7 @@ export interface Individual extends $ObjectTypeDefinition {
     };
     rid: 'ri.Individual';
     status: 'ACTIVE';
-    titleProperty: 'individualSignature';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +268,7 @@ export const Individual = {
   type: 'object',
   apiName: 'Individual',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'individualSignature',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.Individual',

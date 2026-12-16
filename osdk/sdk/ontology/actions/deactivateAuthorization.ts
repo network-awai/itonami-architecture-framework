@@ -11,28 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateAuthorization {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    active: {
-      displayName: 'Active';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    authzIncidenceId: {
-      displayName: 'AuthzIncidenceId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    capability: {
-      displayName: 'Capability';
+    capabilityLabel: {
+      displayName: 'CapabilityLabel';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    constraintScope: {
-      displayName: 'ConstraintScope';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,10 +35,10 @@ export namespace deactivateAuthorization {
       nullable: false;
       type: 'boolean';
     };
-    executionId: {
-      displayName: 'ExecutionId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -71,10 +59,22 @@ export namespace deactivateAuthorization {
       nullable: true;
       type: 'timestamp';
     };
-    principalDid: {
-      displayName: 'PrincipalDid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    principalRef: {
+      displayName: 'PrincipalRef';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     resourceRef: {
@@ -98,22 +98,18 @@ export namespace deactivateAuthorization {
   };
 
   /**
-   * Set the active flag to false, revoking the principal-capability-resource grant.
+   * Deactivates an active authorization incidence, revoking the principal-capability-resource grant.
    */
   export interface Params {
-    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly authzIncidenceId: ActionParam.PrimitiveType<'string'>;
-
-    readonly capability: ActionParam.PrimitiveType<'string'>;
-
-    readonly constraintScope?: ActionParam.PrimitiveType<'string'> | null;
+    readonly capabilityLabel: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -121,7 +117,11 @@ export namespace deactivateAuthorization {
 
     readonly grantedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly principalDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly principalRef: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly resourceRef: ActionParam.PrimitiveType<'string'>;
 
@@ -133,7 +133,7 @@ export namespace deactivateAuthorization {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set the active flag to false, revoking the principal-capability-resource grant.
+     * Deactivates an active authorization incidence, revoking the principal-capability-resource grant.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateAuthorization.Params,
@@ -148,23 +148,23 @@ export namespace deactivateAuthorization {
 }
 
 /**
- * Set the active flag to false, revoking the principal-capability-resource grant.
+ * Deactivates an active authorization incidence, revoking the principal-capability-resource grant.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [active]
- * @param {ActionParam.PrimitiveType<"string">} authzIncidenceId
- * @param {ActionParam.PrimitiveType<"string">} capability
- * @param {ActionParam.PrimitiveType<"string">} [constraintScope]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} capabilityLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [executionId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [grantedAt]
- * @param {ActionParam.PrimitiveType<"string">} principalDid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} principalRef
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} resourceRef
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +172,7 @@ export namespace deactivateAuthorization {
 export interface deactivateAuthorization extends ActionDefinition<deactivateAuthorization.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateAuthorization';
-    description: 'Set the active flag to false, revoking the principal-capability-resource grant.';
+    description: 'Deactivates an active authorization incidence, revoking the principal-capability-resource grant.';
     displayName: 'Deactivate Authorization';
     modifiedEntities: {
       AuthorizationIncidence: {

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/itonami-architecture-framework")
   (:iri-base "https://itonami.cloud/ns/itonami-architecture-framework#")
-
-  (class :itonami-architecture-framework/Incidence
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
-    (:primary-key :itonami-architecture-framework/incidenceId)
-    (:required [:itonami-architecture-framework/incidenceId :itonami-architecture-framework/sourceNodeId :itonami-architecture-framework/targetNodeId :itonami-architecture-framework/role :itonami-architecture-framework/sign :itonami-architecture-framework/multiplicity :itonami-architecture-framework/boundaryScope])
-    (:invariant "Every incidence must have valid source and target nodes within the declared boundary scope; structural validation of boundaries, roles, sign")
-    (:meaning "Structural foundation"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-architecture-framework/Individual
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
-    (:primary-key :itonami-architecture-framework/individualSignature)
-    (:required [:itonami-architecture-framework/individualSignature :itonami-architecture-framework/closureDepth :itonami-architecture-framework/partitionRefinementCount :itonami-architecture-framework/immutableBasisHash :itonami-architecture-framework/scopeBoundary :itonami-architecture-framework/incidenceId :itonami-architecture-framework/didBindingId])
-    (:invariant "An individual is defined as the bisimulation quotient of the incidence closure, scope, and immutable basis; partition refinement must termin")
-    (:meaning "Identity construction"))
-
-  (class :itonami-architecture-framework/DidBinding
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
-    (:primary-key :itonami-architecture-framework/didBindingId)
-    (:required [:itonami-architecture-framework/didBindingId :itonami-architecture-framework/didValue :itonami-architecture-framework/bindingStatus :itonami-architecture-framework/bindingTimestamp :itonami-architecture-framework/verified :itonami-architecture-framework/authOccurrenceId :itonami-architecture-framework/authzIncidenceId])
-    (:invariant "A DID is an identifier binding to an individual, not the individual itself; no property of an Individual may be derived solely from a DID va")
-    (:meaning "Identity discipline"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-architecture-framework/entityId)
+    (:required [:itonami-architecture-framework/entityId :itonami-architecture-framework/signatureDigest :itonami-architecture-framework/scopeLabel :itonami-architecture-framework/immutableBasisHash])
+    (:invariant "Every incidence closure must be finite and deterministically partition-refined into equivalence classes.")
+    (:meaning "Structural invariant ensuring finite closure of the incidence graph under bisimulation partition refinement."))
 
   (class :itonami-architecture-framework/AuthenticationOccurrence
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
-    (:primary-key :itonami-architecture-framework/authOccurrenceId)
-    (:required [:itonami-architecture-framework/authOccurrenceId :itonami-architecture-framework/challengeNonce :itonami-architecture-framework/proofSignature :itonami-architecture-framework/principalDid :itonami-architecture-framework/occurredAt :itonami-architecture-framework/succeeded])
-    (:invariant "Authentication is a challenge-proof occurrence, not a persistent credential; each authentication must present a fresh nonce and proof signat")
-    (:meaning "Authentication discipline"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-architecture-framework/entityId)
+    (:required [:itonami-architecture-framework/entityId :itonami-architecture-framework/challengeNonce :itonami-architecture-framework/proofDigest :itonami-architecture-framework/occurredAt :itonami-architecture-framework/verified])
+    (:invariant "An individual's scope must be a well-defined boundary that contains all its constituent incidences.")
+    (:meaning "Defines the scope boundary within which an individual's incidence closure is computed."))
 
   (class :itonami-architecture-framework/AuthorizationIncidence
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
-    (:primary-key :itonami-architecture-framework/authzIncidenceId)
-    (:required [:itonami-architecture-framework/authzIncidenceId :itonami-architecture-framework/principalDid :itonami-architecture-framework/capability :itonami-architecture-framework/resourceRef :itonami-architecture-framework/constraintScope :itonami-architecture-framework/grantedAt :itonami-architecture-framework/active :itonami-architecture-framework/executionId])
-    (:invariant "Effectful execution requires explicit admission through fail-closed rules; an execution is admitted only when all bound facts (authenticatio")
-    (:meaning "Execution safety"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-architecture-framework/entityId)
+    (:required [:itonami-architecture-framework/entityId :itonami-architecture-framework/principalRef :itonami-architecture-framework/capabilityLabel :itonami-architecture-framework/resourceRef :itonami-architecture-framework/grantedAt])
+    (:invariant "The immutable basis must be non-empty and its hash must be stable across recomputation.")
+    (:meaning "The immutable basis set upon which individual identity is constructed."))
+
+  (class :itonami-architecture-framework/DidBinding
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-architecture-framework/entityId)
+    (:required [:itonami-architecture-framework/entityId :itonami-architecture-framework/didIdentifier :itonami-architecture-framework/bindingDigest :itonami-architecture-framework/boundAt :itonami-architecture-framework/revoked])
+    (:invariant "Execution admission must fail-closed: any missing or invalid authentication occurrence or authorization incidence blocks execution.")
+    (:meaning "Governs the admission rules for effectful execution, ensuring no execution proceeds without valid authentication and authorization."))
 
   (class :itonami-architecture-framework/ExecutionRecord
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-architecture-framework/DomainGovernedArtifact])
-    (:primary-key :itonami-architecture-framework/executionId)
-    (:required [:itonami-architecture-framework/executionId :itonami-architecture-framework/artifactRef :itonami-architecture-framework/policyRef :itonami-architecture-framework/inputHash :itonami-architecture-framework/receiptHash :itonami-architecture-framework/admitted :itonami-architecture-framework/executedAt])
-    (:invariant "All views (AV, IV, TV, CV, OV, ExV, DIV, PV, StdV) are projections from one canonical basis; no view may introduce facts absent from the bas")
-    (:meaning "View governance"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-architecture-framework/entityId)
+    (:required [:itonami-architecture-framework/entityId :itonami-architecture-framework/artifactRef :itonami-architecture-framework/policyDigest :itonami-architecture-framework/inputDigest :itonami-architecture-framework/receiptDigest :itonami-architecture-framework/executedAt])
+    (:invariant "Every incidence must have a sign in {-1, +1} and a multiplicity that is a positive integer.")
+    (:meaning "Enforces structural validation of signs and multiplicities on incidence edges."))
 
-  (relation :itonami-architecture-framework/incidenceBelongsToIndividual
+  (class :itonami-architecture-framework/Incidence
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-architecture-framework/entityId)
+    (:required [:itonami-architecture-framework/entityId :itonami-architecture-framework/sourceNode :itonami-architecture-framework/targetNode :itonami-architecture-framework/roleLabel :itonami-architecture-framework/signValue :itonami-architecture-framework/multiplicity])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A fundamental edge in the incidence graph connecting two nodes with role, sign, and multiplicity constraints."))
+
+  (relation :itonami-architecture-framework/individualHasDidBinding
+    (:from :itonami-architecture-framework/Individual)
+    (:to :itonami-architecture-framework/DidBinding)
+    (:foreign-key :itonami-architecture-framework/entityId))
+
+  (relation :itonami-architecture-framework/didBindingAuthenticates
+    (:from :itonami-architecture-framework/DidBinding)
+    (:to :itonami-architecture-framework/AuthenticationOccurrence)
+    (:foreign-key :itonami-architecture-framework/entityId))
+
+  (relation :itonami-architecture-framework/authorizationIncidenceGrantsTo
+    (:from :itonami-architecture-framework/AuthorizationIncidence)
+    (:to :itonami-architecture-framework/Individual)
+    (:foreign-key :itonami-architecture-framework/entityId))
+
+  (relation :itonami-architecture-framework/executionRecordBindsIncidence
+    (:from :itonami-architecture-framework/ExecutionRecord)
+    (:to :itonami-architecture-framework/Incidence)
+    (:foreign-key :itonami-architecture-framework/entityId))
+
+  (relation :itonami-architecture-framework/incidencePartitionsInto
     (:from :itonami-architecture-framework/Incidence)
     (:to :itonami-architecture-framework/Individual)
-    (:foreign-key :itonami-architecture-framework/incidenceId))
+    (:foreign-key :itonami-architecture-framework/entityId))
 
-  (relation :itonami-architecture-framework/didBindingForIndividual
-    (:from :itonami-architecture-framework/DidBinding)
-    (:to :itonami-architecture-framework/Individual)
-    (:foreign-key :itonami-architecture-framework/didBindingId))
+  (cross-relation :itonami-architecture-framework/itonamiArchitectureFrameworkToRepositoryAnchor
+    (:from :itonami-architecture-framework/Individual)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-architecture-framework/repositoryAnchorId))
 
-  (relation :itonami-architecture-framework/authOccurrenceForDidBinding
-    (:from :itonami-architecture-framework/AuthenticationOccurrence)
-    (:to :itonami-architecture-framework/DidBinding)
-    (:foreign-key :itonami-architecture-framework/authOccurrenceId))
-
-  (relation :itonami-architecture-framework/authzIncidenceForPrincipal
-    (:from :itonami-architecture-framework/AuthorizationIncidence)
-    (:to :itonami-architecture-framework/DidBinding)
-    (:foreign-key :itonami-architecture-framework/authzIncidenceId))
-
-  (relation :itonami-architecture-framework/executionBindsAuthzIncidence
-    (:from :itonami-architecture-framework/ExecutionRecord)
-    (:to :itonami-architecture-framework/AuthorizationIncidence)
-    (:foreign-key :itonami-architecture-framework/executionId))
-
-  (action :itonami-architecture-framework/compute-individual-signature
-    (:target :itonami-architecture-framework/Individual)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis."))
-
-  (action :itonami-architecture-framework/revoke-did-binding
-    (:target :itonami-architecture-framework/DidBinding)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Set the binding status to revoked, invalidating the DID-to-individual association."))
-
-  (action :itonami-architecture-framework/verify-auth-occurrence
-    (:target :itonami-architecture-framework/AuthenticationOccurrence)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag."))
-
-  (action :itonami-architecture-framework/deactivate-authorization
-    (:target :itonami-architecture-framework/AuthorizationIncidence)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Set the active flag to false, revoking the principal-capability-resource grant."))
+  (cross-relation :itonami-architecture-framework/itonamiArchitectureFrameworkToCanonicalParent
+    (:from :itonami-architecture-framework/Individual)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-architecture-framework/canonicalTargetId))
 
   (action :itonami-architecture-framework/admit-execution
     (:target :itonami-architecture-framework/ExecutionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly."))
+    (:meaning "Applies fail-closed admission rules to bind authentication, authorization, and incidence facts to an execution record."))
+
+  (action :itonami-architecture-framework/compute-individual-signature
+    (:target :itonami-architecture-framework/Individual)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes a deterministic signature digest for an individual independent of raw incidence IDs."))
+
+  (action :itonami-architecture-framework/deactivate-authorization
+    (:target :itonami-architecture-framework/AuthorizationIncidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deactivates an active authorization incidence, revoking the principal-capability-resource grant."))
+
+  (action :itonami-architecture-framework/revoke-did-binding
+    (:target :itonami-architecture-framework/DidBinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an existing DID binding, marking it as no longer active."))
+
+  (action :itonami-architecture-framework/verify-auth-occurrence
+    (:target :itonami-architecture-framework/AuthenticationOccurrence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies the challenge-proof pair for an authentication occurrence and updates the verified flag."))
 
 )

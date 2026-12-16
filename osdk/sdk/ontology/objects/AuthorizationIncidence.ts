@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DidBinding } from './DidBinding.js';
-import type { ExecutionRecord } from './ExecutionRecord.js';
+import type { Individual } from './Individual.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,51 +17,38 @@ import type {
 
 export namespace AuthorizationIncidence {
   export type PropertyKeys =
-    | 'active'
-    | 'authzIncidenceId'
-    | 'capability'
-    | 'constraintScope'
+    | 'canonicalTargetId'
+    | 'capabilityLabel'
     | 'createdAt'
     | 'egressPermitted'
-    | 'executionId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'grantedAt'
-    | 'principalDid'
+    | 'ontologyVerificationState'
+    | 'principalRef'
+    | 'repositoryAnchorId'
     | 'resourceRef'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authzIncidence: $SingleLinkAccessor<ExecutionRecord>;
-    readonly authzIncidences: DidBinding.ObjectSet;
+    readonly grantedIndividuals: Individual.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuthzIncidenceId'
+     *   display name: 'CapabilityLabel'
      */
-    readonly authzIncidenceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'Capability'
-     */
-    readonly capability: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConstraintScope'
-     */
-    readonly constraintScope: $PropType['string'] | undefined;
+    readonly capabilityLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +64,9 @@ export namespace AuthorizationIncidence {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionId'
+     *   display name: 'EntityId'
      */
-    readonly executionId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -102,9 +88,21 @@ export namespace AuthorizationIncidence {
     /**
      *   property status: active
      *
-     *   display name: 'PrincipalDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly principalDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrincipalRef'
+     */
+    readonly principalRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +142,16 @@ export interface AuthorizationIncidence extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AuthorizationIncidence';
-  primaryKeyApiName: 'authzIncidenceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AuthorizationIncidence.ObjectSet;
     props: AuthorizationIncidence.Props;
     linksType: AuthorizationIncidence.Links;
     strictProps: AuthorizationIncidence.StrictProps;
-    requiredProps: 'authzIncidenceId';
+    requiredProps: 'entityId';
     apiName: 'AuthorizationIncidence';
-    description: 'A constrained principal-capability-resource incidence that grants a principal a specific capability over a resource within a defined scope.';
+    description: 'A constrained principal-capability-resource incidence governing access decisions.';
     displayName: 'Authorization Incidence';
     icon: {
       type: 'blueprint';
@@ -162,43 +160,30 @@ export interface AuthorizationIncidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authzIncidence: $ObjectMetadata.Link<ExecutionRecord, false>;
-      authzIncidences: $ObjectMetadata.Link<DidBinding, true>;
+      grantedIndividuals: $ObjectMetadata.Link<Individual, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'authzIncidenceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuthzIncidenceId'
+       *   display name: 'CapabilityLabel'
        */
-      authzIncidenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Capability'
-       */
-      capability: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConstraintScope'
-       */
-      constraintScope: $PropertyDef<'string', 'nullable', 'single'>;
+      capabilityLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,9 +199,9 @@ export interface AuthorizationIncidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionId'
+       *   display name: 'EntityId'
        */
-      executionId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,9 +223,21 @@ export interface AuthorizationIncidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrincipalDid'
+       *   display name: 'OntologyVerificationState'
        */
-      principalDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrincipalRef'
+       */
+      principalRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +259,7 @@ export interface AuthorizationIncidence extends $ObjectTypeDefinition {
     };
     rid: 'ri.AuthorizationIncidence';
     status: 'ACTIVE';
-    titleProperty: 'authzIncidenceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +269,7 @@ export const AuthorizationIncidence = {
   type: 'object',
   apiName: 'AuthorizationIncidence',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'authzIncidenceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AuthorizationIncidence',

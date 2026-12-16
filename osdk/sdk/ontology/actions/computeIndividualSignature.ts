@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeIndividualSignature {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    closureDepth: {
-      displayName: 'ClosureDepth';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +23,17 @@ export namespace computeIndividualSignature {
       nullable: false;
       type: 'timestamp';
     };
-    didBindingId: {
-      displayName: 'DidBindingId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,28 +53,28 @@ export namespace computeIndividualSignature {
       nullable: false;
       type: 'string';
     };
-    incidenceId: {
-      displayName: 'IncidenceId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    individualSignature: {
-      displayName: 'IndividualSignature';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scopeLabel: {
+      displayName: 'ScopeLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    partitionRefinementCount: {
-      displayName: 'PartitionRefinementCount';
+    signatureDigest: {
+      displayName: 'SignatureDigest';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
-    };
-    scopeBoundary: {
-      displayName: 'ScopeBoundary';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,16 +92,16 @@ export namespace computeIndividualSignature {
   };
 
   /**
-   * Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis.
+   * Computes a deterministic signature digest for an individual independent of raw incidence IDs.
    */
   export interface Params {
-    readonly closureDepth: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly didBindingId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -109,13 +109,13 @@ export namespace computeIndividualSignature {
 
     readonly immutableBasisHash: ActionParam.PrimitiveType<'string'>;
 
-    readonly incidenceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly individualSignature: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly partitionRefinementCount: ActionParam.PrimitiveType<'integer'>;
+    readonly scopeLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly scopeBoundary?: ActionParam.PrimitiveType<'string'> | null;
+    readonly signatureDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +125,7 @@ export namespace computeIndividualSignature {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis.
+     * Computes a deterministic signature digest for an individual independent of raw incidence IDs.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeIndividualSignature.Params,
@@ -140,30 +140,30 @@ export namespace computeIndividualSignature {
 }
 
 /**
- * Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis.
+ * Computes a deterministic signature digest for an individual independent of raw incidence IDs.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} closureDepth
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [didBindingId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} immutableBasisHash
- * @param {ActionParam.PrimitiveType<"string">} [incidenceId]
- * @param {ActionParam.PrimitiveType<"string">} individualSignature
- * @param {ActionParam.PrimitiveType<"integer">} partitionRefinementCount
- * @param {ActionParam.PrimitiveType<"string">} [scopeBoundary]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scopeLabel
+ * @param {ActionParam.PrimitiveType<"string">} signatureDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeIndividualSignature extends ActionDefinition<computeIndividualSignature.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeIndividualSignature';
-    description: 'Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis.';
+    description: 'Computes a deterministic signature digest for an individual independent of raw incidence IDs.';
     displayName: 'Compute Individual Signature';
     modifiedEntities: {
       Individual: {
