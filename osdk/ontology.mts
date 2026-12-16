@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,125 +34,116 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/itonami-architecture-framework under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objIncidence = defineObject({
-  apiName: "Incidence",
-  displayName: "Incidence",
-  pluralDisplayName: "Incidences",
-  description: "A single structural relation between two nodes within the canonical incidence graph, carrying boundary, role, sign, and multiplicity metadata.",
-  primaryKeyPropertyApiName: "incidenceId",
-  titlePropertyApiName: "incidenceId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    incidenceId: str(),
-    sourceNodeId: str(),
-    targetNodeId: str(),
-    role: str(),
-    sign: str(),
-    multiplicity: str(),
-    boundaryScope: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objIndividual = defineObject({
   apiName: "Individual",
   displayName: "Individual",
   pluralDisplayName: "Individuals",
-  description: "A bisimulation quotient of the incidence closure, scope, and immutable basis; the canonical identity unit independent of raw incidence IDs.",
-  primaryKeyPropertyApiName: "individualSignature",
-  titlePropertyApiName: "individualSignature",
+  description: "A bisimulation quotient of the incidence closure, scope, and immutable basis; the canonical identity construct in EAF.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    individualSignature: str(),
-    closureDepth: int(),
-    partitionRefinementCount: int(),
+    entityId: str(),
+    signatureDigest: str(),
+    scopeLabel: str(),
     immutableBasisHash: str(),
-    scopeBoundary: str(),
-    incidenceId: str(),
-    didBindingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDidBinding = defineObject({
-  apiName: "DidBinding",
-  displayName: "DID Binding",
-  pluralDisplayName: "DID Bindings",
-  description: "An identifier binding that associates a Decentralized Identifier (DID) with an individual; the DID locates the binding, not the individual itself.",
-  primaryKeyPropertyApiName: "didBindingId",
-  titlePropertyApiName: "didBindingId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    didBindingId: str(),
-    didValue: str(),
-    bindingStatus: str(),
-    bindingTimestamp: ts(),
-    verified: bool(),
-    authOccurrenceId: str(),
-    authzIncidenceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,21 +153,23 @@ export const objAuthenticationOccurrence = defineObject({
   apiName: "AuthenticationOccurrence",
   displayName: "Authentication Occurrence",
   pluralDisplayName: "Authentication Occurrences",
-  description: "A challenge-proof occurrence that authenticates a principal against a DID binding; authentication is an event, not a persistent credential.",
-  primaryKeyPropertyApiName: "authOccurrenceId",
-  titlePropertyApiName: "authOccurrenceId",
+  description: "A challenge-proof occurrence binding an individual to an authentication event.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    authOccurrenceId: str(),
+    entityId: str(),
     challengeNonce: str(),
-    proofSignature: str(),
-    principalDid: str(),
+    proofDigest: str(),
     occurredAt: ts(),
-    succeeded: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    verified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,23 +179,49 @@ export const objAuthorizationIncidence = defineObject({
   apiName: "AuthorizationIncidence",
   displayName: "Authorization Incidence",
   pluralDisplayName: "Authorization Incidences",
-  description: "A constrained principal-capability-resource incidence that grants a principal a specific capability over a resource within a defined scope.",
-  primaryKeyPropertyApiName: "authzIncidenceId",
-  titlePropertyApiName: "authzIncidenceId",
+  description: "A constrained principal-capability-resource incidence governing access decisions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    authzIncidenceId: str(),
-    principalDid: str(),
-    capability: str(),
+    entityId: str(),
+    principalRef: str(),
+    capabilityLabel: str(),
     resourceRef: str(),
-    constraintScope: str(),
     grantedAt: ts(),
-    active: bool(),
-    executionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDidBinding = defineObject({
+  apiName: "DidBinding",
+  displayName: "DID Binding",
+  pluralDisplayName: "DID Bindings",
+  description: "An identifier binding record linking a DID to an individual; the DID is not the individual.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    didIdentifier: str(),
+    bindingDigest: str(),
+    boundAt: ts(),
+    revoked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,54 +231,60 @@ export const objExecutionRecord = defineObject({
   apiName: "ExecutionRecord",
   displayName: "Execution Record",
   pluralDisplayName: "Execution Records",
-  description: "An execution that binds authentication, authorization, artifact, policy, input, and receipts into a single auditable occurrence; fail-closed admission rules apply.",
-  primaryKeyPropertyApiName: "executionId",
-  titlePropertyApiName: "executionId",
+  description: "A record binding authentication, authorization, and incidence facts to an artifact, policy, input, and receipts.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    executionId: str(),
+    entityId: str(),
     artifactRef: str(),
-    policyRef: str(),
-    inputHash: str(),
-    receiptHash: str(),
-    admitted: bool(),
+    policyDigest: str(),
+    inputDigest: str(),
+    receiptDigest: str(),
     executedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkIncidenceBelongsToIndividual = defineLink({
-  apiName: "incidenceBelongsToIndividual",
-  one: {
-    object: objIncidence,
-    metadata: {
-      apiName: "incidences",
-      displayName: "incidences",
-      pluralDisplayName: "incidences",
-      visibility: "NORMAL",
-    },
+export const objIncidence = defineObject({
+  apiName: "Incidence",
+  displayName: "Incidence",
+  pluralDisplayName: "Incidences",
+  description: "A fundamental edge in the incidence graph connecting two nodes with role, sign, and multiplicity constraints.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sourceNode: str(),
+    targetNode: str(),
+    roleLabel: str(),
+    signValue: int(),
+    multiplicity: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
-    object: objIndividual,
-    metadata: {
-      apiName: "individual",
-      displayName: "individual",
-      pluralDisplayName: "individual",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "incidenceId",
 });
 
-export const linkDidBindingForIndividual = defineLink({
-  apiName: "didBindingForIndividual",
+export const linkIndividualHasDidBinding = defineLink({
+  apiName: "individualHasDidBinding",
   one: {
-    object: objDidBinding,
+    object: objIndividual,
     metadata: {
       apiName: "didBindings",
       displayName: "didBindings",
@@ -265,135 +293,185 @@ export const linkDidBindingForIndividual = defineLink({
     },
   },
   toMany: {
-    object: objIndividual,
+    object: objDidBinding,
     metadata: {
-      apiName: "individualRef2",
-      displayName: "individualRef2",
-      pluralDisplayName: "individualRef2",
+      apiName: "boundIndividual",
+      displayName: "boundIndividual",
+      pluralDisplayName: "boundIndividual",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "didBindingId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkAuthOccurrenceForDidBinding = defineLink({
-  apiName: "authOccurrenceForDidBinding",
+export const linkDidBindingAuthenticates = defineLink({
+  apiName: "didBindingAuthenticates",
   one: {
-    object: objAuthenticationOccurrence,
+    object: objDidBinding,
     metadata: {
-      apiName: "authOccurrences",
-      displayName: "authOccurrences",
-      pluralDisplayName: "authOccurrences",
+      apiName: "authenticationOccurrences",
+      displayName: "authenticationOccurrences",
+      pluralDisplayName: "authenticationOccurrences",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDidBinding,
+    object: objAuthenticationOccurrence,
     metadata: {
-      apiName: "didBinding",
-      displayName: "didBinding",
-      pluralDisplayName: "didBinding",
+      apiName: "authenticatingBinding",
+      displayName: "authenticatingBinding",
+      pluralDisplayName: "authenticatingBinding",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "authOccurrenceId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkAuthzIncidenceForPrincipal = defineLink({
-  apiName: "authzIncidenceForPrincipal",
+export const linkAuthorizationIncidenceGrantsTo = defineLink({
+  apiName: "authorizationIncidenceGrantsTo",
   one: {
     object: objAuthorizationIncidence,
     metadata: {
-      apiName: "authzIncidences",
-      displayName: "authzIncidences",
-      pluralDisplayName: "authzIncidences",
+      apiName: "grantedIndividuals",
+      displayName: "grantedIndividuals",
+      pluralDisplayName: "grantedIndividuals",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDidBinding,
+    object: objIndividual,
     metadata: {
-      apiName: "didBindingRef4",
-      displayName: "didBindingRef4",
-      pluralDisplayName: "didBindingRef4",
+      apiName: "grantingIncidence",
+      displayName: "grantingIncidence",
+      pluralDisplayName: "grantingIncidence",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "authzIncidenceId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkExecutionBindsAuthzIncidence = defineLink({
-  apiName: "executionBindsAuthzIncidence",
+export const linkExecutionRecordBindsIncidence = defineLink({
+  apiName: "executionRecordBindsIncidence",
   one: {
     object: objExecutionRecord,
     metadata: {
-      apiName: "executions",
-      displayName: "executions",
-      pluralDisplayName: "executions",
+      apiName: "boundIncidences",
+      displayName: "boundIncidences",
+      pluralDisplayName: "boundIncidences",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuthorizationIncidence,
+    object: objIncidence,
     metadata: {
-      apiName: "authzIncidence",
-      displayName: "authzIncidence",
-      pluralDisplayName: "authzIncidence",
+      apiName: "bindingExecution",
+      displayName: "bindingExecution",
+      pluralDisplayName: "bindingExecution",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "executionId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkIncidencePartitionsInto = defineLink({
+  apiName: "incidencePartitionsInto",
+  one: {
+    object: objIncidence,
+    metadata: {
+      apiName: "partitionedIndividuals",
+      displayName: "partitionedIndividuals",
+      pluralDisplayName: "partitionedIndividuals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIndividual,
+    metadata: {
+      apiName: "partitioningIncidence",
+      displayName: "partitioningIncidence",
+      pluralDisplayName: "partitioningIncidence",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiArchitectureFrameworkToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiArchitectureFrameworkGovernedRecords",
+      displayName: "itonamiArchitectureFrameworkGovernedRecords",
+      pluralDisplayName: "itonamiArchitectureFrameworkGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIndividual,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiArchitectureFrameworkToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiArchitectureFrameworkDomainItems",
+      displayName: "itonamiArchitectureFrameworkDomainItems",
+      pluralDisplayName: "itonamiArchitectureFrameworkDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIndividual,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionAdmitExecution = defineCreateObjectAction({
+  objectType: objExecutionRecord,
+  apiName: "admit-execution",
+  displayName: "Admit Execution",
+  description: "Applies fail-closed admission rules to bind authentication, authorization, and incidence facts to an execution record.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    artifactRef: reqStr(),
+    policyDigest: reqStr(),
+    inputDigest: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionComputeIndividualSignature = defineCreateObjectAction({
   objectType: objIndividual,
   apiName: "compute-individual-signature",
   displayName: "Compute Individual Signature",
-  description: "Recompute the deterministic bisimulation signature for an individual from its incidence closure, scope, and immutable basis.",
+  description: "Computes a deterministic signature digest for an individual independent of raw incidence IDs.",
   status: "active",
   parameterConfiguration: {
-    individualSignature: reqStr(),
-    closureDepth: reqInt(),
-    partitionRefinementCount: reqInt(),
+    entityId: reqStr(),
+    signatureDigest: reqStr(),
+    scopeLabel: reqStr(),
     immutableBasisHash: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRevokeDidBinding = defineCreateObjectAction({
-  objectType: objDidBinding,
-  apiName: "revoke-did-binding",
-  displayName: "Revoke DID Binding",
-  description: "Set the binding status to revoked, invalidating the DID-to-individual association.",
-  status: "active",
-  parameterConfiguration: {
-    didBindingId: reqStr(),
-    didValue: reqStr(),
-    bindingStatus: reqStr(),
-    bindingTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyAuthOccurrence = defineCreateObjectAction({
-  objectType: objAuthenticationOccurrence,
-  apiName: "verify-auth-occurrence",
-  displayName: "Verify Authentication Occurrence",
-  description: "Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag.",
-  status: "active",
-  parameterConfiguration: {
-    authOccurrenceId: reqStr(),
-    challengeNonce: reqStr(),
-    proofSignature: reqStr(),
-    principalDid: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -406,12 +484,12 @@ export const actionDeactivateAuthorization = defineCreateObjectAction({
   objectType: objAuthorizationIncidence,
   apiName: "deactivate-authorization",
   displayName: "Deactivate Authorization",
-  description: "Set the active flag to false, revoking the principal-capability-resource grant.",
+  description: "Deactivates an active authorization incidence, revoking the principal-capability-resource grant.",
   status: "active",
   parameterConfiguration: {
-    authzIncidenceId: reqStr(),
-    principalDid: reqStr(),
-    capability: reqStr(),
+    entityId: reqStr(),
+    principalRef: reqStr(),
+    capabilityLabel: reqStr(),
     resourceRef: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -421,17 +499,36 @@ export const actionDeactivateAuthorization = defineCreateObjectAction({
   },
 });
 
-export const actionAdmitExecution = defineCreateObjectAction({
-  objectType: objExecutionRecord,
-  apiName: "admit-execution",
-  displayName: "Admit Execution",
-  description: "Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly.",
+export const actionRevokeDidBinding = defineCreateObjectAction({
+  objectType: objDidBinding,
+  apiName: "revoke-did-binding",
+  displayName: "Revoke DID Binding",
+  description: "Revokes an existing DID binding, marking it as no longer active.",
   status: "active",
   parameterConfiguration: {
-    executionId: reqStr(),
-    artifactRef: reqStr(),
-    policyRef: reqStr(),
-    inputHash: reqStr(),
+    entityId: reqStr(),
+    didIdentifier: reqStr(),
+    bindingDigest: reqStr(),
+    boundAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyAuthOccurrence = defineCreateObjectAction({
+  objectType: objAuthenticationOccurrence,
+  apiName: "verify-auth-occurrence",
+  displayName: "Verify Authentication Occurrence",
+  description: "Verifies the challenge-proof pair for an authentication occurrence and updates the verified flag.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    challengeNonce: reqStr(),
+    proofDigest: reqStr(),
+    occurredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

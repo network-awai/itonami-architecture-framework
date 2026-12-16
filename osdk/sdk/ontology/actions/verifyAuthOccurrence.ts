@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyAuthOccurrence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    authOccurrenceId: {
-      displayName: 'AuthOccurrenceId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     challengeNonce: {
@@ -35,6 +35,12 @@ export namespace verifyAuthOccurrence {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -50,26 +56,26 @@ export namespace verifyAuthOccurrence {
     occurredAt: {
       displayName: 'OccurredAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    principalDid: {
-      displayName: 'PrincipalDid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proofSignature: {
-      displayName: 'ProofSignature';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    succeeded: {
-      displayName: 'Succeeded';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    proofDigest: {
+      displayName: 'ProofDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,13 +89,19 @@ export namespace verifyAuthOccurrence {
       nullable: false;
       type: 'string';
     };
+    verified: {
+      displayName: 'Verified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag.
+   * Verifies the challenge-proof pair for an authentication occurrence and updates the verified flag.
    */
   export interface Params {
-    readonly authOccurrenceId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly challengeNonce: ActionParam.PrimitiveType<'string'>;
 
@@ -97,27 +109,31 @@ export namespace verifyAuthOccurrence {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly occurredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly principalDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proofSignature: ActionParam.PrimitiveType<'string'>;
+    readonly proofDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly succeeded?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verified?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag.
+     * Verifies the challenge-proof pair for an authentication occurrence and updates the verified flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyAuthOccurrence.Params,
@@ -132,29 +148,31 @@ export namespace verifyAuthOccurrence {
 }
 
 /**
- * Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag.
+ * Verifies the challenge-proof pair for an authentication occurrence and updates the verified flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} authOccurrenceId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} challengeNonce
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [occurredAt]
- * @param {ActionParam.PrimitiveType<"string">} principalDid
- * @param {ActionParam.PrimitiveType<"string">} proofSignature
- * @param {ActionParam.PrimitiveType<"boolean">} [succeeded]
+ * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} proofDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [verified]
  */
 export interface verifyAuthOccurrence extends ActionDefinition<verifyAuthOccurrence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyAuthOccurrence';
-    description: 'Cryptographically verify the challenge-proof signature of an authentication occurrence and update the succeeded flag.';
+    description: 'Verifies the challenge-proof pair for an authentication occurrence and updates the verified flag.';
     displayName: 'Verify Authentication Occurrence';
     modifiedEntities: {
       AuthenticationOccurrence: {

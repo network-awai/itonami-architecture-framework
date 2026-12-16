@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuthorizationIncidence } from './AuthorizationIncidence.js';
+import type { Incidence } from './Incidence.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,39 @@ import type {
 
 export namespace ExecutionRecord {
   export type PropertyKeys =
-    | 'admitted'
     | 'artifactRef'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executedAt'
-    | 'executionId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inputHash'
-    | 'policyRef'
-    | 'receiptHash'
+    | 'inputDigest'
+    | 'ontologyVerificationState'
+    | 'policyDigest'
+    | 'receiptDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly executions: AuthorizationIncidence.ObjectSet;
+    readonly boundIncidences: Incidence.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Admitted'
-     */
-    readonly admitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ArtifactRef'
      */
     readonly artifactRef: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,15 +65,15 @@ export namespace ExecutionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAt'
+     *   display name: 'EntityId'
      */
-    readonly executedAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionId'
+     *   display name: 'ExecutedAt'
      */
-    readonly executionId: $PropType['string'];
+    readonly executedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +89,33 @@ export namespace ExecutionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InputHash'
+     *   display name: 'InputDigest'
      */
-    readonly inputHash: $PropType['string'] | undefined;
+    readonly inputDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptHash'
+     *   display name: 'PolicyDigest'
      */
-    readonly receiptHash: $PropType['string'] | undefined;
+    readonly policyDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptDigest'
+     */
+    readonly receiptDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface ExecutionRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ExecutionRecord';
-  primaryKeyApiName: 'executionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ExecutionRecord.ObjectSet;
     props: ExecutionRecord.Props;
     linksType: ExecutionRecord.Links;
     strictProps: ExecutionRecord.StrictProps;
-    requiredProps: 'executionId';
+    requiredProps: 'entityId';
     apiName: 'ExecutionRecord';
-    description: 'An execution that binds authentication, authorization, artifact, policy, input, and receipts into a single auditable occurrence; fail-closed admission rules apply.';
+    description: 'A record binding authentication, authorization, and incidence facts to an artifact, policy, input, and receipts.';
     displayName: 'Execution Record';
     icon: {
       type: 'blueprint';
@@ -153,30 +167,30 @@ export interface ExecutionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executions: $ObjectMetadata.Link<AuthorizationIncidence, true>;
+      boundIncidences: $ObjectMetadata.Link<Incidence, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'executionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'Admitted'
-       */
-      admitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ArtifactRef'
        */
       artifactRef: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +206,15 @@ export interface ExecutionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAt'
+       *   display name: 'EntityId'
        */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionId'
+       *   display name: 'ExecutedAt'
        */
-      executionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +230,33 @@ export interface ExecutionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InputHash'
+       *   display name: 'InputDigest'
        */
-      inputHash: $PropertyDef<'string', 'nullable', 'single'>;
+      inputDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyRef'
+       *   display name: 'OntologyVerificationState'
        */
-      policyRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptHash'
+       *   display name: 'PolicyDigest'
        */
-      receiptHash: $PropertyDef<'string', 'nullable', 'single'>;
+      policyDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptDigest'
+       */
+      receiptDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface ExecutionRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.ExecutionRecord';
     status: 'ACTIVE';
-    titleProperty: 'executionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const ExecutionRecord = {
   type: 'object',
   apiName: 'ExecutionRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'executionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ExecutionRecord',

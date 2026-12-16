@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace admitExecution {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    admitted: {
-      displayName: 'Admitted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     artifactRef: {
       displayName: 'ArtifactRef';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,17 +35,17 @@ export namespace admitExecution {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executedAt: {
       displayName: 'ExecutedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    executionId: {
-      displayName: 'ExecutionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,20 +59,32 @@ export namespace admitExecution {
       nullable: false;
       type: 'string';
     };
-    inputHash: {
-      displayName: 'InputHash';
+    inputDigest: {
+      displayName: 'InputDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    policyRef: {
-      displayName: 'PolicyRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    policyDigest: {
+      displayName: 'PolicyDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    receiptHash: {
-      displayName: 'ReceiptHash';
+    receiptDigest: {
+      displayName: 'ReceiptDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace admitExecution {
   };
 
   /**
-   * Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly.
+   * Applies fail-closed admission rules to bind authentication, authorization, and incidence facts to an execution record.
    */
   export interface Params {
-    readonly admitted?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly artifactRef: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionId: ActionParam.PrimitiveType<'string'>;
+    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inputHash: ActionParam.PrimitiveType<'string'>;
+    readonly inputDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly policyRef: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly receiptHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly policyDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly receiptDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace admitExecution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly.
+     * Applies fail-closed admission rules to bind authentication, authorization, and incidence facts to an execution record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: admitExecution.Params,
@@ -140,30 +156,32 @@ export namespace admitExecution {
 }
 
 /**
- * Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly.
+ * Applies fail-closed admission rules to bind authentication, authorization, and incidence facts to an execution record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [admitted]
  * @param {ActionParam.PrimitiveType<"string">} artifactRef
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
- * @param {ActionParam.PrimitiveType<"string">} executionId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inputHash
- * @param {ActionParam.PrimitiveType<"string">} policyRef
- * @param {ActionParam.PrimitiveType<"string">} [receiptHash]
+ * @param {ActionParam.PrimitiveType<"string">} inputDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyDigest
+ * @param {ActionParam.PrimitiveType<"string">} [receiptDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface admitExecution extends ActionDefinition<admitExecution.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'admitExecution';
-    description: 'Evaluate fail-closed admission rules against an execution record and set the admitted flag accordingly.';
+    description: 'Applies fail-closed admission rules to bind authentication, authorization, and incidence facts to an execution record.';
     displayName: 'Admit Execution';
     modifiedEntities: {
       ExecutionRecord: {

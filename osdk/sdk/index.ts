@@ -15,8 +15,10 @@ export {
   AuthorizationIncidence,
   DidBinding,
   ExecutionRecord,
+  RepositoryAnchor,
   Incidence,
   Individual,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

@@ -17,30 +17,32 @@ import type {
 
 export namespace AuthenticationOccurrence {
   export type PropertyKeys =
-    | 'authOccurrenceId'
+    | 'canonicalTargetId'
     | 'challengeNonce'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'occurredAt'
-    | 'principalDid'
-    | 'proofSignature'
-    | 'succeeded'
+    | 'ontologyVerificationState'
+    | 'proofDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verified';
 
   export interface Links {
-    readonly authOccurrences: DidBinding.ObjectSet;
+    readonly authenticatingBinding: $SingleLinkAccessor<DidBinding>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthOccurrenceId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authOccurrenceId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +64,12 @@ export namespace AuthenticationOccurrence {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +88,21 @@ export namespace AuthenticationOccurrence {
     /**
      *   property status: active
      *
-     *   display name: 'PrincipalDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly principalDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProofSignature'
+     *   display name: 'ProofDigest'
      */
-    readonly proofSignature: $PropType['string'] | undefined;
+    readonly proofDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Succeeded'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly succeeded: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +115,12 @@ export namespace AuthenticationOccurrence {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Verified'
+     */
+    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +142,16 @@ export interface AuthenticationOccurrence extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AuthenticationOccurrence';
-  primaryKeyApiName: 'authOccurrenceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AuthenticationOccurrence.ObjectSet;
     props: AuthenticationOccurrence.Props;
     linksType: AuthenticationOccurrence.Links;
     strictProps: AuthenticationOccurrence.StrictProps;
-    requiredProps: 'authOccurrenceId';
+    requiredProps: 'entityId';
     apiName: 'AuthenticationOccurrence';
-    description: 'A challenge-proof occurrence that authenticates a principal against a DID binding; authentication is an event, not a persistent credential.';
+    description: 'A challenge-proof occurrence binding an individual to an authentication event.';
     displayName: 'Authentication Occurrence';
     icon: {
       type: 'blueprint';
@@ -146,24 +160,24 @@ export interface AuthenticationOccurrence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authOccurrences: $ObjectMetadata.Link<DidBinding, true>;
+      authenticatingBinding: $ObjectMetadata.Link<DidBinding, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'authOccurrenceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthOccurrenceId'
+       *   display name: 'CanonicalTargetId'
        */
-      authOccurrenceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +199,12 @@ export interface AuthenticationOccurrence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +223,21 @@ export interface AuthenticationOccurrence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrincipalDid'
+       *   display name: 'OntologyVerificationState'
        */
-      principalDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProofSignature'
+       *   display name: 'ProofDigest'
        */
-      proofSignature: $PropertyDef<'string', 'nullable', 'single'>;
+      proofDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Succeeded'
+       *   display name: 'RepositoryAnchorId'
        */
-      succeeded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,10 +250,16 @@ export interface AuthenticationOccurrence extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Verified'
+       */
+      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.AuthenticationOccurrence';
     status: 'ACTIVE';
-    titleProperty: 'authOccurrenceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const AuthenticationOccurrence = {
   type: 'object',
   apiName: 'AuthenticationOccurrence',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'authOccurrenceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AuthenticationOccurrence',

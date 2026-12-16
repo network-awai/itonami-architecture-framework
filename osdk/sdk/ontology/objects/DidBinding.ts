@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Individual } from './Individual.js';
 import type { AuthenticationOccurrence } from './AuthenticationOccurrence.js';
-import type { AuthorizationIncidence } from './AuthorizationIncidence.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,51 +18,45 @@ import type {
 
 export namespace DidBinding {
   export type PropertyKeys =
-    | 'authOccurrenceId'
-    | 'authzIncidenceId'
-    | 'bindingStatus'
-    | 'bindingTimestamp'
+    | 'bindingDigest'
+    | 'boundAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didBindingId'
-    | 'didValue'
+    | 'didIdentifier'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revoked'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verified';
+    | 'validationDigest';
 
   export interface Links {
-    readonly didBinding: $SingleLinkAccessor<AuthenticationOccurrence>;
-    readonly didBindingRef4: $SingleLinkAccessor<AuthorizationIncidence>;
-    readonly didBindings: Individual.ObjectSet;
+    readonly authenticationOccurrences: AuthenticationOccurrence.ObjectSet;
+    readonly boundIndividual: $SingleLinkAccessor<Individual>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthOccurrenceId'
+     *   display name: 'BindingDigest'
      */
-    readonly authOccurrenceId: $PropType['string'] | undefined;
+    readonly bindingDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuthzIncidenceId'
+     *   display name: 'BoundAt'
      */
-    readonly authzIncidenceId: $PropType['string'] | undefined;
+    readonly boundAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BindingStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bindingStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BindingTimestamp'
-     */
-    readonly bindingTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +66,21 @@ export namespace DidBinding {
     /**
      *   property status: active
      *
-     *   display name: 'DidBindingId'
+     *   display name: 'DidIdentifier'
      */
-    readonly didBindingId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DidValue'
-     */
-    readonly didValue: $PropType['string'] | undefined;
+    readonly didIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -103,6 +96,24 @@ export namespace DidBinding {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Revoked'
+     */
+    readonly revoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -112,12 +123,6 @@ export namespace DidBinding {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Verified'
-     */
-    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,16 +144,16 @@ export interface DidBinding extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DidBinding';
-  primaryKeyApiName: 'didBindingId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DidBinding.ObjectSet;
     props: DidBinding.Props;
     linksType: DidBinding.Links;
     strictProps: DidBinding.StrictProps;
-    requiredProps: 'didBindingId';
+    requiredProps: 'entityId';
     apiName: 'DidBinding';
-    description: 'An identifier binding that associates a Decentralized Identifier (DID) with an individual; the DID locates the binding, not the individual itself.';
+    description: 'An identifier binding record linking a DID to an individual; the DID is not the individual.';
     displayName: 'DID Binding';
     icon: {
       type: 'blueprint';
@@ -157,44 +162,37 @@ export interface DidBinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      didBinding: $ObjectMetadata.Link<AuthenticationOccurrence, false>;
-      didBindingRef4: $ObjectMetadata.Link<AuthorizationIncidence, false>;
-      didBindings: $ObjectMetadata.Link<Individual, true>;
+      authenticationOccurrences: $ObjectMetadata.Link<AuthenticationOccurrence, true>;
+      boundIndividual: $ObjectMetadata.Link<Individual, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'didBindingId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthOccurrenceId'
+       *   display name: 'BindingDigest'
        */
-      authOccurrenceId: $PropertyDef<'string', 'nullable', 'single'>;
+      bindingDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuthzIncidenceId'
+       *   display name: 'BoundAt'
        */
-      authzIncidenceId: $PropertyDef<'string', 'nullable', 'single'>;
+      boundAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BindingStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      bindingStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BindingTimestamp'
-       */
-      bindingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +202,21 @@ export interface DidBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidBindingId'
+       *   display name: 'DidIdentifier'
        */
-      didBindingId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DidValue'
-       */
-      didValue: $PropertyDef<'string', 'nullable', 'single'>;
+      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,6 +232,24 @@ export interface DidBinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Revoked'
+       */
+      revoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -243,16 +259,10 @@ export interface DidBinding extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Verified'
-       */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.DidBinding';
     status: 'ACTIVE';
-    titleProperty: 'didBindingId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +272,7 @@ export const DidBinding = {
   type: 'object',
   apiName: 'DidBinding',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'didBindingId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DidBinding',

@@ -11,29 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeDidBinding {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    authOccurrenceId: {
-      displayName: 'AuthOccurrenceId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    authzIncidenceId: {
-      displayName: 'AuthzIncidenceId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    bindingStatus: {
-      displayName: 'BindingStatus';
+    bindingDigest: {
+      displayName: 'BindingDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    bindingTimestamp: {
-      displayName: 'BindingTimestamp';
+    boundAt: {
+      displayName: 'BoundAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,14 +35,8 @@ export namespace revokeDidBinding {
       nullable: false;
       type: 'timestamp';
     };
-    didBindingId: {
-      displayName: 'DidBindingId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    didValue: {
-      displayName: 'DidValue';
+    didIdentifier: {
+      displayName: 'DidIdentifier';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -58,6 +46,12 @@ export namespace revokeDidBinding {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,6 +65,24 @@ export namespace revokeDidBinding {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revoked: {
+      displayName: 'Revoked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -83,49 +95,45 @@ export namespace revokeDidBinding {
       nullable: false;
       type: 'string';
     };
-    verified: {
-      displayName: 'Verified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Set the binding status to revoked, invalidating the DID-to-individual association.
+   * Revokes an existing DID binding, marking it as no longer active.
    */
   export interface Params {
-    readonly authOccurrenceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly bindingDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly authzIncidenceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly boundAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly bindingStatus: ActionParam.PrimitiveType<'string'>;
-
-    readonly bindingTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly didBindingId: ActionParam.PrimitiveType<'string'>;
-
-    readonly didValue: ActionParam.PrimitiveType<'string'>;
+    readonly didIdentifier: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revoked?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verified?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set the binding status to revoked, invalidating the DID-to-individual association.
+     * Revokes an existing DID binding, marking it as no longer active.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeDidBinding.Params,
@@ -140,30 +148,31 @@ export namespace revokeDidBinding {
 }
 
 /**
- * Set the binding status to revoked, invalidating the DID-to-individual association.
+ * Revokes an existing DID binding, marking it as no longer active.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [authOccurrenceId]
- * @param {ActionParam.PrimitiveType<"string">} [authzIncidenceId]
- * @param {ActionParam.PrimitiveType<"string">} bindingStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} bindingTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} bindingDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} boundAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} didBindingId
- * @param {ActionParam.PrimitiveType<"string">} didValue
+ * @param {ActionParam.PrimitiveType<"string">} didIdentifier
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [revoked]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [verified]
  */
 export interface revokeDidBinding extends ActionDefinition<revokeDidBinding.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeDidBinding';
-    description: 'Set the binding status to revoked, invalidating the DID-to-individual association.';
+    description: 'Revokes an existing DID binding, marking it as no longer active.';
     displayName: 'Revoke DID Binding';
     modifiedEntities: {
       DidBinding: {
